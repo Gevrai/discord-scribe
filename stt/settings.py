@@ -13,6 +13,7 @@ DEFAULTS = {
     "final_model": None,  # if set, every recording is transcribed again with it afterwards
     "threads": 4,
     "beam": 5,
+    "nice": 15,  # 0 (like other programs) to 19 (lowest priority)
     "unload_minutes": 5,
     "hints": [],  # names and words a general model has no reason to know
 }
@@ -45,6 +46,8 @@ def load():
     for key in ("threads", "beam", "unload_minutes"):
         if not isinstance(out[key], int) or out[key] < 1:
             raise ValueError(f"{path}: {key} must be a whole number, 1 or more")
+    if type(out["nice"]) is not int or not 0 <= out["nice"] <= 19:
+        raise ValueError(f"{path}: nice must be a whole number from 0 to 19")
     out["recordings_dir"] = Path(out["recordings_dir"]).expanduser() if out["recordings_dir"] else data_dir() / "recordings"
     out["models_dir"] = data_dir() / "models"
     return out

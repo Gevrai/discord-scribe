@@ -20,7 +20,6 @@ import filters  # noqa: E402
 import settings  # noqa: E402
 import store  # noqa: E402
 
-NICE = 15  # well below whatever else the machine is for
 
 
 def log(*words):
@@ -165,7 +164,7 @@ def main(argv=None):
     if folder:
         give_up(f"The speech model is missing ({folder}): run scribe.sh setup")
     try:
-        os.nice(max(0, NICE - os.nice(0)))
+        os.nice(max(0, config["nice"] - os.nice(0)))
         os.environ["OMP_NUM_THREADS"] = str(config["threads"])
         import audio
         from engine import Engine

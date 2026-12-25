@@ -81,6 +81,7 @@ All optional. See `config.example.json`.
 | `model` | `"small"` | Used while recording: `small` or `large-v3-turbo`. |
 | `final_model` | none | If set, every recording is transcribed again with it once it has ended. |
 | `threads`, `beam` | 4, 5 | CPU threads and beam width of the transcriber. |
+| `nice` | 15 | Priority of the transcriber: 0 (like other programs) to 19 (lowest). |
 | `unload_minutes` | 5 | The model is dropped from memory after this long without work. |
 | `hints` | `[]` | Names and words a general model has no reason to know. |
 | `recordings_dir` | data folder | |
