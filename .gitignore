@@ -1,0 +1,14 @@
+# Nothing of yours belongs in the repository. Recordings, models and the venv live in the data folder
+# by default (~/.local/share/discord-scribe); these cover the case where you point it here.
+node_modules
+.npm
+.npm-cache
+.venv
+venv
+models
+recordings
+*.log
+*.pid
+__pycache__
+token
+config.json

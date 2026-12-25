@@ -1,0 +1,17 @@
+{
+  "name": "discord-scribe",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Records a Discord voice channel, one track per speaker, and transcribes it locally with UTC times.",
+  "type": "commonjs",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": { "test": "node --test test/*.test.js" },
+  "dependencies": {
+    "@projectdysnomia/dysnomia": "https://codeload.github.com/Snazzah/dysnomia/tar.gz/96155c75bb938ce84a209456d656aaa490287534",
+    "@snazzah/davey": "0.2.1",
+    "@stablelib/xchacha20poly1305": "1.0.1",
+    "opus-decoder": "0.7.12",
+    "opusscript": "0.1.1",
+    "ws": "8.21.1"
+  }
+}
