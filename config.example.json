@@ -1,0 +1,12 @@
+{
+  "guild_id": "",
+  "ui_language": "fr",
+  "languages": ["fr", "en"],
+  "language": "fr",
+  "model": "large-v3-turbo",
+  "final_model": null,
+  "hints": ["Ashgrove", "Quibblewick"],
+  "context": { "command": ["/path/to/a/program/that/prints/a/label"] },
+  "max_hours": 6,
+  "empty_grace_seconds": 30
+}
