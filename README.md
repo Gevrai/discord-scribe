@@ -143,7 +143,8 @@ Measured on an i7-7700HQ (4 cores, 8 threads, 2017), int8, 4 threads, at low pri
 
 The time is nearly the same for a short sentence as for a 25 s one, so what counts is how many utterances there are: a
 pause of 1.2 s ends one. `small` keeps up with about 20 a minute, `large-v3-turbo` with 4 to 5; beyond that it queues
-and catches up afterwards. The error rates are from 40 sentences (430 words, 40 speakers) read aloud, from Mozilla
+and catches up afterwards. With eight other processes wanting a processor each, `large-v3-turbo` took 30 to 35 s
+per utterance instead of 12: the transcriber gives way. The error rates are from 40 sentences (430 words, 40 speakers) read aloud, from Mozilla
 Common Voice, with the 95 % range: read speech, not people talking over a game, which will be worse. Published
 figures on another Québec French corpus are 33 % (`small`) and 8 % (`large-v3-turbo`)
 ([arXiv 2508.21193](https://arxiv.org/html/2508.21193v1)).

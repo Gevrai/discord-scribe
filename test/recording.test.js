@@ -138,3 +138,19 @@ test('another program reads the files', { skip: !gstreamer && 'no gst-launch-1.0
   const loud = (ms) => Math.max(...Array.from({ length: 480 }, (_, i) => Math.abs(pcm.readInt16LE((ms * 48 + i) * 4))));
   assert.ok(loud(500) < 100 && loud(2000) > 10_000, `${loud(500)} ${loud(2000)}`);
 });
+
+test('join and leave noise is not listed as a speaker; anything more from an unnamed stream is', (t) => {
+  const rec = start(t);
+  say(rec, 'alex', 0, 5);
+  const silent = (ssrc, reason) => {
+    rec.received(null, ssrc);
+    if (reason) rec.failed(null, ssrc, reason);
+    else rec.audio({ userId: null, ssrc, packet: SILENCE, rtp: 0, arrival: T0 + 100, decrypted: false });
+  };
+  for (let i = 0; i < 8; i++) silent(50);
+  silent(51, 'empty');
+  silent(52, 'speaker_unknown');
+  const stats = rec.close(T0 + 1000, 'test');
+  assert.deepEqual(stats.speakers.map((s) => s.user_id ?? s.speaker), ['alex', 'unknown-52']);
+  assert.equal(stats.voice.ignored_silent_packets, 9);
+});
