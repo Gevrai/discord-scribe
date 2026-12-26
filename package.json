@@ -2,6 +2,7 @@
   "name": "discord-scribe",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "Records a Discord voice channel, one track per speaker, and transcribes it locally with UTC times.",
   "type": "commonjs",
   "engines": { "node": ">=22.12.0" },

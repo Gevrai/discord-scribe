@@ -161,7 +161,7 @@ slower to decode: not worth it.
 the tests after updating it.
 
 ## Licences of what it runs on
-No licence has been chosen for this code yet.
+This code is under the MIT License, see [LICENSE](LICENSE). What it depends on has its own:
 
 - Speech models: OpenAI Whisper, converted to CTranslate2: `Systran/faster-whisper-small` (MIT),
   `dropbox-dash/faster-whisper-large-v3-turbo` (MIT). Voice activity detection: Silero VAD (MIT), shipped in
